@@ -14,23 +14,37 @@ My work as a Research Technician at the University of North Carolina involved wo
 This is an over all workflow:
 
 <div class="mermaid">
-graph TB
+graph LR
 	A[Data acquisition] --> B[Generate Files]
-	B --> C[Clean and Merge Weekly Files]
-	C --> D[Data Analysis]
+	B --> C[Aggregate weekly data]
+  C --> D[Feature extraction]
+	D --> E[Data Analysis]
 </div>
 
 ## Objectives
 
-## Tools used
+- To develop a data analysis pipepline to facilitate data analysis and visualization
+- To find optimal parameters for spike detection that minimize false positives
 
+## Tools and skills used
+
+### Tools
 Python (Pandas, Dask, Numpy, Seaborn, Matplotlib), Excel
+
+### Skills
+Problem solving, feature extraction, data wrangling
+
+## Challenges
+One of the biggest challenge was to catch up with literature and getting familiar with the whole process. It was a lot of fun regardless.
+Another challenge (more technical) was dealing with the vast amount of data, I overcome this by vectorizing operations, optimizing my code and leveraging other libraries such as dask.
 
 ## Outcome
 
-This workflow reduced times by as much as 90%. Doing this manually was very tedious and time consuming, this automation not only improved the quality of the analysis but it also validated the data and we were able to do visualizations and diagnose potential problems.
+This workflow reduced times by as much as 90%. Doing this manually was very tedious and time consuming. Automation not only improved the quality of the analysis but it also validated the data and we were able to do visualizations and diagnose potential problems.
 
 ---
+
+# More details below :\)\)
 
 # Data Acquisition
 
@@ -66,7 +80,7 @@ graph LR
 I wrote a Python script to do this automatically.
 
 <div class="mermaid">
-graph TB
+graph LR
 	CSV@{shape: docs, label: "Statistics Summary (.csv file)"}
 	CSV --> A["Clean and process files (batch process)"]
 	A --> B["Single CSV file generation"]

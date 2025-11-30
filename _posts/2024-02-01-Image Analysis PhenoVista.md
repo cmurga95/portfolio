@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Title"
+title: "Image Analysis and Feature Selection"
 mermaid: true
 tags: projects internship
 ---

@@ -138,8 +138,8 @@
           </li>
           
           <li>
-            <a href="/20240201/Image-Analysis-PhenoVista" title="Title"
-              ><img src="/assets/img/file.ico" title="Title" />Title</a
+            <a href="/20240201/Image-Analysis-PhenoVista" title="Image Analysis and Feature Selection"
+              ><img src="/assets/img/file.ico" title="Image Analysis and Feature Selection" />Image Analysis and Feature Selection</a
             >
           </li>
           
@@ -195,23 +195,39 @@
 This is an over all workflow:</p>
 
 <div class="mermaid">
-graph TB
+graph LR
 	A[Data acquisition] --&gt; B[Generate Files]
-	B --&gt; C[Clean and Merge Weekly Files]
-	C --&gt; D[Data Analysis]
+	B --&gt; C[Aggregate weekly data]
+  C --&gt; D[Feature extraction]
+	D --&gt; E[Data Analysis]
 </div>
 
 <h2 id="objectives">Objectives</h2>
 
-<h2 id="tools-used">Tools used</h2>
+<ul>
+  <li>To develop a data analysis pipepline to facilitate data analysis and visualization</li>
+  <li>To find optimal parameters for spike detection that minimize false positives</li>
+</ul>
 
+<h2 id="tools-and-skills-used">Tools and skills used</h2>
+
+<h3 id="tools">Tools</h3>
 <p>Python (Pandas, Dask, Numpy, Seaborn, Matplotlib), Excel</p>
+
+<h3 id="skills">Skills</h3>
+<p>Problem solving, feature extraction, data wrangling</p>
+
+<h2 id="challenges">Challenges</h2>
+<p>One of the biggest challenge was to catch up with literature and getting familiar with the whole process. It was a lot of fun regardless.
+Another challenge (more technical) was dealing with the vast amount of data, I overcome this by vectorizing operations, optimizing my code and leveraging other libraries such as dask.</p>
 
 <h2 id="outcome">Outcome</h2>
 
-<p>This workflow reduced times by as much as 90%. Doing this manually was very tedious and time consuming, this automation not only improved the quality of the analysis but it also validated the data and we were able to do visualizations and diagnose potential problems.</p>
+<p>This workflow reduced times by as much as 90%. Doing this manually was very tedious and time consuming. Automation not only improved the quality of the analysis but it also validated the data and we were able to do visualizations and diagnose potential problems.</p>
 
 <hr />
+
+<h1 id="more-details-below-">More details below :))</h1>
 
 <h1 id="data-acquisition">Data Acquisition</h1>
 
@@ -247,7 +263,7 @@ graph LR
 <p>I wrote a Python script to do this automatically.</p>
 
 <div class="mermaid">
-graph TB
+graph LR
 	CSV@{shape: docs, label: "Statistics Summary (.csv file)"}
 	CSV --&gt; A["Clean and process files (batch process)"]
 	A --&gt; B["Single CSV file generation"]
